@@ -269,11 +269,14 @@ abstract class AbstractCollection implements CollectionInterface
      */
     public function prepend(array $elements): void
     {
-        $currentElements = $this->elements;
-        $this->elements = [];
+        // Build the result on a copy, so a rejected key leaves this collection as it was.
+        $combined = clone $this;
+        $combined->elements = [];
 
-        $this->merge($elements);
-        $this->append($currentElements);
+        $combined->merge($elements);
+        $combined->append($this->elements);
+
+        $this->elements = $combined->elements;
     }
 
     public function prependCollection(AbstractCollection $collection): void
