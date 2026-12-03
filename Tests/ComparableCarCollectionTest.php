@@ -25,6 +25,24 @@ class ComparableCarCollectionTest extends TestCase
         };
     }
 
+    public function testSubclassCanOverrideSearchWithoutANativeReturnType(): void
+    {
+        $ford = new ComparableCar('Ford');
+
+        // Declaring this class is a fatal error if the parent's search() gains a native return type.
+        $cars = new class([$ford]) extends ComparableCarCollection {
+            /**
+             * @return bool|int|string
+             */
+            public function search(ComparableInterface $needle, bool $strict = false)
+            {
+                return parent::search($needle, $strict);
+            }
+        };
+
+        $this->assertSame(0, $cars->search($ford));
+    }
+
     public function testContains(): void
     {
         $a = new ComparableCar('Ford');

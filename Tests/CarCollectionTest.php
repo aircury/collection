@@ -410,6 +410,20 @@ class CarCollectionTest extends TestCase
         $this->assertSame([$c], $other->toArray());
     }
 
+    public function testRejectedPrependCollectionLeavesTheCollectionUnchanged(): void
+    {
+        $toyota = new Car('Toyota');
+        $receiver = new CarCollection(['car' => $toyota]);
+
+        try {
+            $receiver->prependCollection(new CarCollection(['car' => new Car('Honda')]));
+            $this->fail('A duplicate key must be rejected.');
+        } catch (ProtectedKeyException) {
+        }
+
+        $this->assertSame(['car' => $toyota], $receiver->toArray());
+    }
+
     public function testFilter(): void
     {
         $a = new Car('Porsche');

@@ -16,9 +16,11 @@ abstract class AbstractComparableCollection extends AbstractCollection implement
     }
 
     /**
+     * No native return type: subclasses that override search() without one must keep loading.
+     *
      * @return bool|int|string
      */
-    public function search(ComparableInterface $needle, bool $strict = false): bool|int|string
+    public function search(ComparableInterface $needle, bool $strict = false)
     {
         $comparisonMethod = $strict ? ComparableInterface::IS_IDENTICAL_TO : ComparableInterface::IS_SAME_AS;
 
